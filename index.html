@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Creative Web App</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #333;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        .danger {
+            background: #ff4d4d;
+        }
+
+        .danger:hover {
+            background: #cc0000;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-top: 5px;
+            padding: 8px;
+            border-radius: 8px;
+            background: #f1f1f1;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        li:hover {
+            background: #ffdede;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile img {
+            width: 120px;
+            border-radius: 50%;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Creative Web App 🚀</h1>
+
+    <!-- PROFIL -->
+    <div class="card">
+        <h2>Profil Saya</h2>
+        <div class="profile">
+            <img src="fotogita.jpg">
+            <div>
+                <p><b>Nama:</b> Gita Novi Yanti</p>
+                <p>Sedang belajar Web Development 💻</p>
+                <a href="https://youtube.com" target="_blank">🌐 Kunjungi Youtube</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS DASAR -->
+    <div class="card">
+        <h2>Interaksi</h2>
+
+        <p id="teks">Klik tombol untuk berubah 👇</p>
+
+        <button onclick="ubahTeks()">Ubah Teks</button>
+        <button onclick="ubahWarna()">Ganti Tema</button>
+
+    </div>
+
+    <!-- INPUT NAMA -->
+    <div class="card">
+        <h2>Masukkan Nama</h2>
+
+        <input type="text" id="namaInput" placeholder="Ketik nama...">
+        <button onclick="tampilkanNama()">Tampilkan</button>
+
+        <p id="hasilNama" class="result"></p>
+    </div>
+
+    <!-- HOBI -->
+    <div class="card">
+        <h2>Daftar Hobi</h2>
+
+        <input type="text" id="hobiInput" placeholder="Tambah hobi">
+        <button onclick="tambahHobi()">Tambah</button>
+        <button class="danger" onclick="hapusSemua()">Hapus Semua</button>
+
+        <ul id="listHobi"></ul>
+    </div>
+
+    <!-- REAL TIME -->
+    <div class="card">
+        <h2>Ketik Real-Time</h2>
+
+        <input type="text" id="inputKetik" placeholder="Ketik sesuatu...">
+        <p id="output" class="result"></p>
+    </div>
+
+</div>
+
+<script>
+    function ubahTeks() {
+        document.getElementById("teks").innerHTML = "🔥 Teks sudah berubah!";
+    }
+
+    function ubahWarna() {
+        document.body.style.background = "linear-gradient(135deg, #ff9a9e, #fad0c4)";
+    }
+
+    function tampilkanNama() {
+        let nama = document.getElementById("namaInput").value;
+
+        if (nama === "") {
+            alert("Isi dulu namanya!");
+            return;
+        }
+
+        document.getElementById("hasilNama").innerHTML = "Halo " + nama + " 👋";
+    }
+
+    function tambahHobi() {
+        let hobi = document.getElementById("hobiInput").value;
+
+        if (hobi === "") return;
+
+        let li = document.createElement("li");
+        li.textContent = hobi;
+
+        li.onclick = function() {
+            this.remove();
+            simpanData();
+        };
+
+        document.getElementById("listHobi").appendChild(li);
+        document.getElementById("hobiInput").value = "";
+
+        simpanData();
+    }
+
+    function hapusSemua() {
+        document.getElementById("listHobi").innerHTML = "";
+        simpanData();
+    }
+
+    function simpanData() {
+        localStorage.setItem("hobi", document.getElementById("listHobi").innerHTML);
+    }
+
+    function loadData() {
+        document.getElementById("listHobi").innerHTML = localStorage.getItem("hobi") || "";
+
+        document.querySelectorAll("#listHobi li").forEach(li => {
+            li.onclick = function() {
+                this.remove();
+                simpanData();
+            }
+        });
+    }
+
+    loadData();
+
+    document.getElementById("inputKetik").addEventListener("keyup", function() {
+        document.getElementById("output").innerHTML = this.value;
+    });
+
+</script>
+
+</body>
+</html>
